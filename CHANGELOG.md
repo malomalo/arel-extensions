@@ -1,3 +1,25 @@
+## [Unreleased]
+
+### Changed
+
+- On Rails versions that have their own `Relation#distinct_on` (Rails main,
+  after 8.1), arel-extensions no longer replaces it: `distinct_on` and
+  `distinct_on!` are Rails' own. Rails' version adds to earlier
+  `distinct_on` calls instead of replacing them, raises without arguments,
+  and works on databases other than PostgreSQL. Rails 8.0 and 8.1 keep
+  arel-extensions' implementation.
+
+### Removed
+
+- **Breaking:** the `uniq_on` / `uniq_on!` aliases of `distinct_on` /
+  `distinct_on!`, on every Rails version. They dated from Rails' old `uniq`
+  alias for `distinct`. Call `distinct_on` instead.
+
+### Fixed
+
+- `distinct_on` no longer calls `Relation#klass`, which Rails' Active Record
+  test suite removes; it uses `Relation#model`.
+
 ## [9.1.0] - 2026-09-10
 
 ### Added
