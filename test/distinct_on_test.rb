@@ -8,14 +8,8 @@ class DistinctOnTest < ActiveSupport::TestCase
     SQL
   end
 
-  test '::uniq_on(column)' do
-    assert_sql(<<~SQL, Property.uniq_on(:name))
-      SELECT DISTINCT ON ( "properties"."name" ) "properties".* FROM "properties"
-    SQL
-  end
-
-  test 'relation.uniq_on(column)' do
-    assert_sql(<<~SQL, Property.where(id: 1).uniq_on(:name))
+  test 'relation.distinct_on(column)' do
+    assert_sql(<<~SQL, Property.where(id: 1).distinct_on(:name))
       SELECT DISTINCT ON ( "properties"."name" ) "properties".* FROM "properties" WHERE "properties"."id" = 1
     SQL
   end

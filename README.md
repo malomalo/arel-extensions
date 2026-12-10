@@ -38,7 +38,9 @@ User.distinct_on(:email)          # SELECT DISTINCT ON (users.email) ...
 User.distinct_on(:a, :b)          # DISTINCT ON (users.a, users.b)
 ```
 
-`uniq_on` is an alias of `distinct_on`.
+On Rails versions that ship their own `Relation#distinct_on` (Rails main,
+after 8.1), Rails' implementation is used instead and arel-extensions adds
+nothing.
 
 ### Ordering with NULLS FIRST / LAST
 

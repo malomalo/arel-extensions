@@ -12,8 +12,7 @@ module ActiveRecord
   # relations still respond to them.
   #
   # Only used on Rails versions without a native Relation#distinct_on
-  # (added after Rails 8.1). Where Rails has its own, it is left alone and
-  # only the uniq_on aliases below are added.
+  # (added after Rails 8.1). Where Rails has its own, it is left alone.
   module DistinctOn
     def distinct_on_values
       @values["distinct_on_values"] || []
@@ -26,14 +25,12 @@ module ActiveRecord
     def distinct_on(*fields)
       spawn.distinct_on!(*fields)
     end
-    alias uniq_on distinct_on
 
     def distinct_on!(*fields)
       fields.flatten!
       self.distinct_on_values = fields.map { |x| x.is_a?(Arel::Attributes::Attribute) ? x : model.arel_table[x] }
       self
     end
-    alias uniq_on! distinct_on!
 
     private
 
@@ -46,23 +43,9 @@ module ActiveRecord
       arel
     end
   end
-
-  # uniq_on / uniq_on! as aliases of Rails' native distinct_on.
-  module UniqOn
-    def uniq_on(*fields)
-      distinct_on(*fields)
-    end
-
-    def uniq_on!(*fields)
-      distinct_on!(*fields)
-    end
-  end
 end
 
-if ActiveRecord::QueryMethods.method_defined?(:distinct_on)
-  ActiveRecord::QueryMethods.prepend(ActiveRecord::UniqOn)
-else
+unless ActiveRecord::QueryMethods.method_defined?(:distinct_on)
   ActiveRecord::QueryMethods.prepend(ActiveRecord::DistinctOn)
   ActiveRecord::Querying.delegate :distinct_on, to: :all
 end
-ActiveRecord::Querying.delegate :uniq_on, to: :all
