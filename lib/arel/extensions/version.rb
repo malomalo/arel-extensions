@@ -2,6 +2,6 @@
 
 module Arel
   module Extensions
-    VERSION = '9.1.0'
+    VERSION = '10.0.0'
   end
 end

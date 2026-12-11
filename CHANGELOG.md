@@ -1,4 +1,4 @@
-## [Unreleased]
+## [10.0.0] - 2026-12-11
 
 ### Changed
 
@@ -95,7 +95,10 @@ Prior versions tracked the matching Rails release. See the Git tags for details:
 - [6.0.0.7] - 2019-11-04
 - [6.0.0.2] - 2019-08-12
 
-[9.0.0]: https://github.com/malomalo/arel-extensions/compare/v8.1.0...master
+[10.0.0]: https://github.com/malomalo/arel-extensions/releases/tag/v10.0.0
+[9.1.0]: https://github.com/malomalo/arel-extensions/releases/tag/v9.1.0
+[9.0.1]: https://github.com/malomalo/arel-extensions/releases/tag/v9.0.1
+[9.0.0]: https://github.com/malomalo/arel-extensions/releases/tag/v9.0.0
 [8.1.0]: https://github.com/malomalo/arel-extensions/releases/tag/v8.1.0
 [8.0.0]: https://github.com/malomalo/arel-extensions/releases/tag/v8.0.0
 [7.0.1]: https://github.com/malomalo/arel-extensions/releases/tag/v7.0.1
